@@ -1,0 +1,36 @@
+/* Dunkel - eigenes Design fuer TS-890S Control */
+QWidget { background-color: #1e2126; color: #d7dae0; selection-background-color: #3a6ea5; selection-color: #ffffff; }
+QLabel, QCheckBox, QRadioButton, QGroupBox { background: transparent; }
+QMainWindow, QDialog { background-color: #1e2126; }
+QMainWindow::separator { background: #3f4650; width: 3px; height: 3px; }
+QDockWidget { color: #d7dae0; }
+QDockWidget::title { background: #2a2f37; padding: 4px 6px; border-bottom: 1px solid #3f4650; }
+QMenuBar, QMenu { background: #2a2f37; }
+QMenuBar::item:selected, QMenu::item:selected { background: #3a6ea5; color: #ffffff; }
+QMenu::separator { height: 1px; background: #3f4650; margin: 3px 6px; }
+QPushButton { background: #2d333b; border: 1px solid #3f4650; border-radius: 3px; padding: 3px 8px; }
+QPushButton:hover { background: #38404a; }
+QPushButton:pressed { background: #15181c; }
+QPushButton:checked { background: #3a6ea5; color: #ffffff; border-color: #7aa7d9; }
+QPushButton:disabled { color: #6b7280; background: #2a2f37; }
+QLineEdit, QPlainTextEdit, QTextEdit, QSpinBox, QComboBox, QTableWidget { background: #15181c; border: 1px solid #3f4650; border-radius: 3px; }
+QLineEdit:disabled, QSpinBox:disabled, QComboBox:disabled { color: #6b7280; }
+QComboBox QAbstractItemView { background: #15181c; selection-background-color: #3a6ea5; selection-color: #ffffff; }
+QHeaderView::section { background: #2a2f37; border: 0; border-right: 1px solid #3f4650; padding: 3px; }
+QTableWidget { gridline-color: #3f4650; }
+QSlider::groove:horizontal { height: 4px; background: #3f4650; border-radius: 2px; }
+QSlider::handle:horizontal { background: #7aa7d9; width: 14px; margin: -6px 0; border-radius: 7px; }
+QSlider::groove:horizontal:disabled { background: #2a2f37; }
+QSlider::handle:horizontal:disabled { background: #6b7280; }
+QProgressBar { border: 1px solid #3f4650; border-radius: 3px; background: #15181c; text-align: center; }
+QProgressBar::chunk { background: #4caf50; }
+QGroupBox { border: 1px solid #3f4650; border-radius: 4px; margin-top: 8px; }
+QGroupBox::title { subcontrol-origin: margin; left: 8px; padding: 0 4px; }
+QTabBar::tab { background: #2a2f37; border: 1px solid #3f4650; padding: 4px 10px; }
+QTabBar::tab:selected { background: #3a6ea5; color: #ffffff; }
+QScrollBar:vertical { background: #15181c; width: 12px; }
+QScrollBar::handle:vertical { background: #3f4650; min-height: 24px; border-radius: 5px; }
+QScrollBar:horizontal { background: #15181c; height: 12px; }
+QScrollBar::handle:horizontal { background: #3f4650; min-width: 24px; border-radius: 5px; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
+QToolTip { background: #2a2f37; color: #d7dae0; border: 1px solid #3f4650; }

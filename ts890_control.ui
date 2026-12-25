@@ -1,0 +1,2706 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>3224</width>
+    <height>2296</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>TS-890S Control</string>
+  </property>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>3224</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuAnsicht">
+    <property name="title">
+     <string>Ansicht</string>
+    </property>
+   </widget>
+   <addaction name="menuAnsicht"/>
+  </widget>
+  <widget class="QDockWidget" name="dockConnection">
+   <property name="windowTitle">
+    <string>Verbindung</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>4</number>
+   </attribute>
+   <widget class="QWidget" name="dockConnectionContents">
+    <layout class="QGridLayout" name="connectionLayout">
+     <item row="0" column="0">
+      <widget class="QLabel" name="hostLabel">
+       <property name="text">
+        <string>Host:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QLineEdit" name="host_edit">
+       <property name="placeholderText">
+        <string>IP / Hostname des TS-890S</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="2">
+      <widget class="QComboBox" name="type_combo">
+       <item>
+        <property name="text">
+         <string>Admin-Account</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>User-Account</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item row="0" column="3">
+      <widget class="QLineEdit" name="account_edit">
+       <property name="placeholderText">
+        <string>Kontoname</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="4">
+      <widget class="QLineEdit" name="pw_edit">
+       <property name="echoMode">
+        <enum>QLineEdit::Password</enum>
+       </property>
+       <property name="placeholderText">
+        <string>Passwort</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="5">
+      <widget class="QPushButton" name="conn_btn">
+       <property name="text">
+        <string>Verbinden</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1" colspan="3">
+      <widget class="QCheckBox" name="savepw_check">
+       <property name="text">
+        <string>Passwort merken (unverschlüsselt)</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="4" colspan="2">
+      <widget class="QLabel" name="status_lbl">
+       <property name="minimumSize">
+        <size>
+         <width>220</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>Getrennt</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1" colspan="3">
+      <widget class="QLabel" name="power_lbl">
+       <property name="text">
+        <string>Gerät: –</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="4" colspan="2">
+      <widget class="QPushButton" name="power_btn">
+       <property name="toolTip">
+        <string>TS-890S ein- bzw. ausschalten (PS)</string>
+       </property>
+       <property name="text">
+        <string>⏻ Gerät ein/aus</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="rigLabel">
+       <property name="text">
+        <string>Funkgerät:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QComboBox" name="rigCombo">
+       <property name="toolTip">
+        <string>Gerätetyp. Der TS-590 hat kein eigenes LAN: Verbindung über USB/RS-232 oder eine serielle TCP-Brücke.</string>
+       </property>
+       <item>
+        <property name="text">
+         <string>TS-890S (LAN / KNS)</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>TS-590S / SG (seriell / CAT)</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item row="3" column="2" colspan="2">
+      <widget class="QComboBox" name="portCombo">
+       <property name="toolTip">
+        <string>Serieller Port (z. B. COM3, /dev/ttyUSB0) oder tcp://Host:Port einer seriellen TCP-Brücke</string>
+       </property>
+       <property name="editable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="4">
+      <widget class="QComboBox" name="baudCombo">
+       <property name="toolTip">
+        <string>Baudrate wie im Menü des TS-590 (COM/USB-Geschwindigkeit)</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="5">
+      <widget class="QPushButton" name="portRefreshBtn">
+       <property name="text">
+        <string>Ports aktualisieren</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockVfo">
+   <property name="windowTitle">
+    <string>VFO A / B</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>4</number>
+   </attribute>
+   <widget class="QWidget" name="dockVfoContents">
+    <layout class="QHBoxLayout" name="vfoLayout">
+     <item>
+      <layout class="QVBoxLayout" name="vfoColA">
+       <item>
+        <layout class="QHBoxLayout" name="vfoHeadA">
+         <item>
+          <widget class="QLabel" name="vfoLabelA">
+           <property name="text">
+            <string>&lt;b&gt;VFO A&lt;/b&gt;</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spacer_1">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QRadioButton" name="rxA">
+           <property name="text">
+            <string>RX</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QRadioButton" name="txA">
+           <property name="text">
+            <string>TX</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="modeA">
+           <item>
+            <property name="text">
+             <string>LSB</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>USB</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>CW</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>CW-R</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>FM</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>AM</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>FSK</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>FSK-R</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>PSK</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>PSK-R</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>LSB-D</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>USB-D</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>FM-D</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>AM-D</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QWidget" name="fdA" native="true">
+         <property name="minimumSize">
+          <size>
+           <width>231</width>
+           <height>64</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string>Frequenzanzeige (wird beim Start durch das FreqDisplay-Widget ersetzt)</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="vfoDirectA">
+         <item>
+          <widget class="QLineEdit" name="directA">
+           <property name="placeholderText">
+            <string>Direkteingabe: MHz (14.074) oder kHz (14074)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="dnA">
+           <property name="maximumSize">
+            <size>
+             <width>34</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>▼</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="upA">
+           <property name="maximumSize">
+            <size>
+             <width>34</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>▲</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="vfoColB">
+       <item>
+        <layout class="QHBoxLayout" name="vfoHeadB">
+         <item>
+          <widget class="QLabel" name="vfoLabelB">
+           <property name="text">
+            <string>&lt;b&gt;VFO B&lt;/b&gt;</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spacer_2">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QRadioButton" name="rxB">
+           <property name="text">
+            <string>RX</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QRadioButton" name="txB">
+           <property name="text">
+            <string>TX</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="modeB">
+           <item>
+            <property name="text">
+             <string>LSB</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>USB</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>CW</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>CW-R</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>FM</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>AM</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>FSK</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>FSK-R</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>PSK</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>PSK-R</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>LSB-D</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>USB-D</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>FM-D</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>AM-D</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QWidget" name="fdB" native="true">
+         <property name="minimumSize">
+          <size>
+           <width>231</width>
+           <height>64</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string>Frequenzanzeige (wird beim Start durch das FreqDisplay-Widget ersetzt)</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="vfoDirectB">
+         <item>
+          <widget class="QLineEdit" name="directB">
+           <property name="placeholderText">
+            <string>Direkteingabe: MHz (14.074) oder kHz (14074)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="dnB">
+           <property name="maximumSize">
+            <size>
+             <width>34</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>▼</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="upB">
+           <property name="maximumSize">
+            <size>
+             <width>34</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>▲</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockFunctions">
+   <property name="windowTitle">
+    <string>Funktionen</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>4</number>
+   </attribute>
+   <widget class="QWidget" name="dockFunctionsContents">
+    <layout class="QGridLayout" name="functionsLayout">
+     <item row="0" column="0">
+      <widget class="QPushButton" name="ab_btn">
+       <property name="toolTip">
+        <string>VFO A und B tauschen (EC)</string>
+       </property>
+       <property name="text">
+        <string>A/B</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QPushButton" name="aeqb_btn">
+       <property name="toolTip">
+        <string>VFO A nach B kopieren (VV)</string>
+       </property>
+       <property name="text">
+        <string>A=B</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="2">
+      <widget class="QPushButton" name="split_btn">
+       <property name="text">
+        <string>SPLIT</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="3">
+      <widget class="QPushButton" name="rit_btn">
+       <property name="text">
+        <string>RIT</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="4">
+      <widget class="QPushButton" name="xit_btn">
+       <property name="text">
+        <string>XIT</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0" colspan="2">
+      <widget class="QSpinBox" name="offset_spin">
+       <property name="toolTip">
+        <string>RIT/XIT-Ablage</string>
+       </property>
+       <property name="keyboardTracking">
+        <bool>false</bool>
+       </property>
+       <property name="suffix">
+        <string> Hz</string>
+       </property>
+       <property name="minimum">
+        <number>-9999</number>
+       </property>
+       <property name="maximum">
+        <number>9999</number>
+       </property>
+       <property name="singleStep">
+        <number>10</number>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="2">
+      <widget class="QPushButton" name="offset_clear">
+       <property name="toolTip">
+        <string>Ablage auf 0 (RC)</string>
+       </property>
+       <property name="text">
+        <string>Clear</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="3">
+      <widget class="QPushButton" name="lock_btn">
+       <property name="text">
+        <string>LOCK</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="4">
+      <widget class="QPushButton" name="vm_btn">
+       <property name="toolTip">
+        <string>Umschalten VFO / Speicherkanal-Modus</string>
+       </property>
+       <property name="text">
+        <string>MEM</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="stepLabel">
+       <property name="text">
+        <string>Schritt:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1" colspan="2">
+      <widget class="QComboBox" name="step_combo">
+       <item>
+        <property name="text">
+         <string>1 Hz</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>10 Hz</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>100 Hz</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>500 Hz</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>1 kHz</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>2,5 kHz</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>5 kHz</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>9 kHz</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>10 kHz</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>100 kHz</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>1 MHz</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QPushButton" name="ant1_btn">
+       <property name="toolTip">
+        <string>Antenne 1 wählen</string>
+       </property>
+       <property name="text">
+        <string>ANT1</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QPushButton" name="ant2_btn">
+       <property name="toolTip">
+        <string>Antenne 2 wählen</string>
+       </property>
+       <property name="text">
+        <string>ANT2</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="0" colspan="5">
+      <widget class="QLabel" name="mem_lbl">
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="2">
+      <widget class="QPushButton" name="rxant_btn">
+       <property name="toolTip">
+        <string>Empfangsantenne (RX ANT) benutzen</string>
+       </property>
+       <property name="text">
+        <string>RX</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="3">
+      <widget class="QPushButton" name="drv_btn">
+       <property name="toolTip">
+        <string>Drive-Ausgang ein/aus (DRV OUT)</string>
+       </property>
+       <property name="text">
+        <string>DRV</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockBands">
+   <property name="windowTitle">
+    <string>Bänder</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>4</number>
+   </attribute>
+   <widget class="QWidget" name="dockBandsContents">
+    <layout class="QGridLayout" name="bandsLayout">
+     <item row="0" column="0">
+      <widget class="QPushButton" name="bandBtn0">
+       <property name="minimumSize">
+        <size>
+         <width>40</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>1.8</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QPushButton" name="bandBtn1">
+       <property name="minimumSize">
+        <size>
+         <width>40</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>3.5</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="2">
+      <widget class="QPushButton" name="bandBtn2">
+       <property name="minimumSize">
+        <size>
+         <width>40</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>7</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="3">
+      <widget class="QPushButton" name="bandBtn3">
+       <property name="minimumSize">
+        <size>
+         <width>40</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>10</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="4">
+      <widget class="QPushButton" name="bandBtn4">
+       <property name="minimumSize">
+        <size>
+         <width>40</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>14</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="5">
+      <widget class="QPushButton" name="bandBtn5">
+       <property name="minimumSize">
+        <size>
+         <width>40</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>18</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QPushButton" name="bandBtn6">
+       <property name="minimumSize">
+        <size>
+         <width>40</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>21</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QPushButton" name="bandBtn7">
+       <property name="minimumSize">
+        <size>
+         <width>40</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>24</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="2">
+      <widget class="QPushButton" name="bandBtn8">
+       <property name="minimumSize">
+        <size>
+         <width>40</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>28</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="3">
+      <widget class="QPushButton" name="bandBtn9">
+       <property name="minimumSize">
+        <size>
+         <width>40</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>50</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="4">
+      <widget class="QPushButton" name="bandBtn10">
+       <property name="minimumSize">
+        <size>
+         <width>40</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>GEN</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockMeter">
+   <property name="windowTitle">
+    <string>Meter</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>4</number>
+   </attribute>
+   <widget class="QWidget" name="dockMeterContents">
+    <layout class="QGridLayout" name="meterLayout">
+     <item row="0" column="0">
+      <widget class="QLabel" name="main_meter_lbl">
+       <property name="text">
+        <string>S</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QProgressBar" name="bar_main">
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>18</height>
+        </size>
+       </property>
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>70</number>
+       </property>
+       <property name="value">
+        <number>0</number>
+       </property>
+       <property name="format">
+        <string>%v</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="alcLabel">
+       <property name="text">
+        <string>ALC</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QProgressBar" name="bar_alc">
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>18</height>
+        </size>
+       </property>
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>70</number>
+       </property>
+       <property name="value">
+        <number>0</number>
+       </property>
+       <property name="format">
+        <string>%v</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="swrLabel">
+       <property name="text">
+        <string>SWR</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QProgressBar" name="bar_swr">
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>18</height>
+        </size>
+       </property>
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>70</number>
+       </property>
+       <property name="value">
+        <number>0</number>
+       </property>
+       <property name="format">
+        <string>%v</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="compLabel">
+       <property name="text">
+        <string>COMP</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QProgressBar" name="bar_comp">
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>18</height>
+        </size>
+       </property>
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>70</number>
+       </property>
+       <property name="value">
+        <number>0</number>
+       </property>
+       <property name="format">
+        <string>%v</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockTx">
+   <property name="windowTitle">
+    <string>Senden</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>4</number>
+   </attribute>
+   <widget class="QWidget" name="dockTxContents">
+    <layout class="QGridLayout" name="txLayout">
+     <item row="0" column="0">
+      <widget class="QLabel" name="pwrLabel">
+       <property name="text">
+        <string>Leistung</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QSlider" name="pwrSlider">
+       <property name="minimum">
+        <number>5</number>
+       </property>
+       <property name="maximum">
+        <number>100</number>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="2">
+      <widget class="QLabel" name="pwrValue">
+       <property name="minimumSize">
+        <size>
+         <width>56</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>5 W</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="3">
+      <widget class="QPushButton" name="paLockBtn">
+       <property name="maximumSize">
+        <size>
+         <width>48</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="toolTip">
+        <string>Externe Endstufe ein: setzt die Sendeleistung auf 5 W und sperrt den Leistungsregler (auch gegen Änderungen am Gerät). Zum Entsperren nochmal drücken.</string>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton:checked{background:#c62828;color:white;font-weight:bold}</string>
+       </property>
+       <property name="text">
+        <string>PA</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QPushButton" name="proc_btn">
+       <property name="toolTip">
+        <string>Sprachprozessor</string>
+       </property>
+       <property name="text">
+        <string>PROC</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1" colspan="2">
+      <widget class="QPushButton" name="ptt_btn">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>48</height>
+        </size>
+       </property>
+       <property name="toolTip">
+        <string>Umschalter: Klick = Senden, nochmal Klick = Empfang</string>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton:checked{background:#c62828;color:white;font-weight:bold}</string>
+       </property>
+       <property name="text">
+        <string>PTT</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockTxAudio">
+   <property name="windowTitle">
+    <string>Sendeaudio</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>8</number>
+   </attribute>
+   <widget class="QWidget" name="dockTxAudioContents">
+    <layout class="QGridLayout" name="txAudioLayout">
+     <item row="0" column="0">
+      <widget class="QLabel" name="micLabel">
+       <property name="text">
+        <string>Mikrofon</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QSlider" name="micSlider">
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>100</number>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="2">
+      <widget class="QLabel" name="micValue">
+       <property name="minimumSize">
+        <size>
+         <width>40</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>0</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0" colspan="3">
+      <widget class="QCheckBox" name="procCheck">
+       <property name="text">
+        <string>Kompressor (Speech Processor)</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="procTypeLabel">
+       <property name="text">
+        <string>Typ</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1" colspan="2">
+      <widget class="QComboBox" name="procTypeCombo">
+       <item>
+        <property name="text">
+         <string>Soft</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Hard</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="plInLabel">
+       <property name="text">
+        <string>Eingang</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QSlider" name="plInSlider">
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>100</number>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="2">
+      <widget class="QLabel" name="plInValue">
+       <property name="minimumSize">
+        <size>
+         <width>40</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>0</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="0">
+      <widget class="QLabel" name="plOutLabel">
+       <property name="text">
+        <string>Ausgang</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="1">
+      <widget class="QSlider" name="plOutSlider">
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>100</number>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="2">
+      <widget class="QLabel" name="plOutValue">
+       <property name="minimumSize">
+        <size>
+         <width>40</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>0</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+       </property>
+      </widget>
+     </item>
+     <item row="5" column="0" colspan="3">
+      <widget class="QCheckBox" name="txEqCheck">
+       <property name="text">
+        <string>TX-Equalizer ein</string>
+       </property>
+      </widget>
+     </item>
+     <item row="6" column="0">
+      <widget class="QLabel" name="txEqLabel">
+       <property name="text">
+        <string>Kurve</string>
+       </property>
+      </widget>
+     </item>
+     <item row="6" column="1" colspan="2">
+      <widget class="QComboBox" name="txEqCombo"/>
+     </item>
+     <item row="7" column="0" colspan="3">
+      <spacer name="txAudioSpacer">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>0</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockLevels">
+   <property name="windowTitle">
+    <string>Pegel</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>8</number>
+   </attribute>
+   <widget class="QWidget" name="dockLevelsContents">
+    <layout class="QGridLayout" name="levelsLayout">
+     <item row="0" column="0">
+      <widget class="QLabel" name="afLabel">
+       <property name="text">
+        <string>AF</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QSlider" name="afSlider">
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>255</number>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="2">
+      <widget class="QLabel" name="afValue">
+       <property name="minimumSize">
+        <size>
+         <width>56</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>0</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="rfLabel">
+       <property name="text">
+        <string>RF</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QSlider" name="rfSlider">
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>255</number>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="2">
+      <widget class="QLabel" name="rfValue">
+       <property name="minimumSize">
+        <size>
+         <width>56</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>0</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="sqLabel">
+       <property name="text">
+        <string>Squelch</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QSlider" name="sqSlider">
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>255</number>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="2">
+      <widget class="QLabel" name="sqValue">
+       <property name="minimumSize">
+        <size>
+         <width>56</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>0</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockDsp">
+   <property name="windowTitle">
+    <string>Eingang / DSP</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>8</number>
+   </attribute>
+   <widget class="QWidget" name="dockDspContents">
+    <layout class="QGridLayout" name="dspLayout">
+     <item row="0" column="0">
+      <widget class="QComboBox" name="agc_cb">
+       <item>
+        <property name="text">
+         <string>AGC Aus</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Slow</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Mid</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Fast</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QComboBox" name="pre_cb">
+       <item>
+        <property name="text">
+         <string>Preamp Aus</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>PRE 1</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>PRE 2</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item row="0" column="2">
+      <widget class="QComboBox" name="att_cb">
+       <item>
+        <property name="text">
+         <string>ATT Aus</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>6 dB</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>12 dB</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>18 dB</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QPushButton" name="nb1_btn">
+       <property name="text">
+        <string>NB1</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QPushButton" name="nb2_btn">
+       <property name="text">
+        <string>NB2</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="2">
+      <widget class="QComboBox" name="nr_cb">
+       <item>
+        <property name="text">
+         <string>NR Aus</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>NR1</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>NR2</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QPushButton" name="nt_btn">
+       <property name="text">
+        <string>NOTCH</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1" colspan="2">
+      <widget class="QComboBox" name="nw_cb">
+       <item>
+        <property name="text">
+         <string>Notch Normal</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Middle</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Wide</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="bpLabel">
+       <property name="text">
+        <string>Notch-Freq</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QSlider" name="bpSlider">
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>255</number>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="2">
+      <widget class="QLabel" name="bpValue">
+       <property name="minimumSize">
+        <size>
+         <width>56</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>0</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockFilter">
+   <property name="windowTitle">
+    <string>Empfangsfilter</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>8</number>
+   </attribute>
+   <widget class="QWidget" name="dockFilterContents">
+    <layout class="QGridLayout" name="filterLayout">
+     <item row="0" column="0">
+      <widget class="QPushButton" name="filtBtn0">
+       <property name="text">
+        <string>Filter A</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QPushButton" name="filtBtn1">
+       <property name="text">
+        <string>Filter B</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="2">
+      <widget class="QPushButton" name="filtBtn2">
+       <property name="text">
+        <string>Filter C</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="roofLabel">
+       <property name="text">
+        <string>Roofing:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1" colspan="2">
+      <widget class="QComboBox" name="roof_cb">
+       <item>
+        <property name="text">
+         <string>Auto</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>270 Hz</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>500 Hz</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>2,7 kHz</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>6 kHz</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>15 kHz</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="shapeLabel">
+       <property name="text">
+        <string>IF-Form:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1" colspan="2">
+      <widget class="QComboBox" name="shape_cb">
+       <item>
+        <property name="text">
+         <string>Sharp</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Medium</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Soft</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="aftLabel">
+       <property name="text">
+        <string>AF-Filter:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1" colspan="2">
+      <widget class="QComboBox" name="aft_cb">
+       <item>
+        <property name="text">
+         <string>Narrow</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Medium</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Wide</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item row="4" column="0">
+      <widget class="QLabel" name="pb_low_lbl">
+       <property name="text">
+        <string>Low-Cut:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="1" colspan="2">
+      <widget class="QComboBox" name="pb_low"/>
+     </item>
+     <item row="5" column="0">
+      <widget class="QLabel" name="pb_high_lbl">
+       <property name="text">
+        <string>High-Cut:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="5" column="1" colspan="2">
+      <widget class="QComboBox" name="pb_high"/>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockCw">
+   <property name="windowTitle">
+    <string>CW</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>2</number>
+   </attribute>
+   <widget class="QWidget" name="dockCwContents">
+    <layout class="QVBoxLayout" name="cwLayout">
+     <item>
+      <layout class="QGridLayout" name="cwTopLayout">
+       <item row="0" column="0">
+        <widget class="QLabel" name="ksLabel">
+         <property name="text">
+          <string>Tempo</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QSlider" name="ksSlider">
+         <property name="minimum">
+          <number>4</number>
+         </property>
+         <property name="maximum">
+          <number>60</number>
+         </property>
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="2">
+        <widget class="QLabel" name="ksValue">
+         <property name="minimumSize">
+          <size>
+           <width>56</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>4 WpM</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="3">
+        <widget class="QPushButton" name="bi_btn">
+         <property name="text">
+          <string>Break-in</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="cwSendLayout">
+       <item>
+        <widget class="QLineEdit" name="cw_edit">
+         <property name="placeholderText">
+          <string>CW-Text (Prosigns: [=BT  _=AR  &lt;=AS  #=HH  &gt;=SK  ]=KN  \=BK  %=SN)</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="cwSendBtn">
+         <property name="text">
+          <string>Senden</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="cwStopBtn">
+         <property name="text">
+          <string>STOP</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <widget class="QGroupBox" name="macroBox">
+       <property name="title">
+        <string>Makros (werden gespeichert)</string>
+       </property>
+       <layout class="QGridLayout" name="macroLayout">
+        <item row="0" column="0">
+         <widget class="QPushButton" name="macroBtn1">
+          <property name="text">
+           <string>F1 ▶</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLineEdit" name="macroEdit1"/>
+        </item>
+        <item row="0" column="2">
+         <widget class="QPushButton" name="macroBtn2">
+          <property name="text">
+           <string>F2 ▶</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="3">
+         <widget class="QLineEdit" name="macroEdit2"/>
+        </item>
+        <item row="1" column="0">
+         <widget class="QPushButton" name="macroBtn3">
+          <property name="text">
+           <string>F3 ▶</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLineEdit" name="macroEdit3"/>
+        </item>
+        <item row="1" column="2">
+         <widget class="QPushButton" name="macroBtn4">
+          <property name="text">
+           <string>F4 ▶</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="3">
+         <widget class="QLineEdit" name="macroEdit4"/>
+        </item>
+        <item row="2" column="0">
+         <widget class="QPushButton" name="macroBtn5">
+          <property name="text">
+           <string>F5 ▶</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLineEdit" name="macroEdit5"/>
+        </item>
+        <item row="2" column="2">
+         <widget class="QPushButton" name="macroBtn6">
+          <property name="text">
+           <string>F6 ▶</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="3">
+         <widget class="QLineEdit" name="macroEdit6"/>
+        </item>
+        <item row="3" column="0">
+         <widget class="QPushButton" name="macroBtn7">
+          <property name="text">
+           <string>F7 ▶</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QLineEdit" name="macroEdit7"/>
+        </item>
+        <item row="3" column="2">
+         <widget class="QPushButton" name="macroBtn8">
+          <property name="text">
+           <string>F8 ▶</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="3">
+         <widget class="QLineEdit" name="macroEdit8"/>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <spacer name="spacer_3">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>40</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockMemory">
+   <property name="windowTitle">
+    <string>Speicher</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>2</number>
+   </attribute>
+   <widget class="QWidget" name="dockMemoryContents">
+    <layout class="QVBoxLayout" name="memoryLayout">
+     <item>
+      <layout class="QHBoxLayout" name="memBar1">
+       <item>
+        <widget class="QPushButton" name="memReadBtn">
+         <property name="text">
+          <string>Alle Kanäle lesen</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="memRecallBtn">
+         <property name="text">
+          <string>Abrufen</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="memMtoVBtn">
+         <property name="toolTip">
+          <string>Speicherinhalt ins VFO übernehmen (SV)</string>
+         </property>
+         <property name="text">
+          <string>M&gt;V</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="memVfoBtn">
+         <property name="text">
+          <string>VFO-Modus</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="spacer_4">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="memBar2">
+       <item>
+        <widget class="QLineEdit" name="mem_name">
+         <property name="maxLength">
+          <number>10</number>
+         </property>
+         <property name="placeholderText">
+          <string>Name (max. 10 Zeichen)</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="memStoreBtn">
+         <property name="text">
+          <string>RX-VFO speichern</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="memDeleteBtn">
+         <property name="text">
+          <string>Kanal löschen</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <widget class="QTableWidget" name="mem_table">
+       <property name="editTriggers">
+        <set>QAbstractItemView::NoEditTriggers</set>
+       </property>
+       <property name="selectionMode">
+        <enum>QAbstractItemView::SingleSelection</enum>
+       </property>
+       <property name="selectionBehavior">
+        <enum>QAbstractItemView::SelectRows</enum>
+       </property>
+       <column>
+        <property name="text">
+         <string>Kanal</string>
+        </property>
+       </column>
+       <column>
+        <property name="text">
+         <string>Frequenz (MHz)</string>
+        </property>
+       </column>
+       <column>
+        <property name="text">
+         <string>Mode</string>
+        </property>
+       </column>
+       <column>
+        <property name="text">
+         <string>Name</string>
+        </property>
+       </column>
+       <column>
+        <property name="text">
+         <string>Split-TX (MHz)</string>
+        </property>
+       </column>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockN1mm">
+   <property name="windowTitle">
+    <string>N1MM+</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>2</number>
+   </attribute>
+   <widget class="QWidget" name="dockN1mmContents">
+    <layout class="QVBoxLayout" name="n1mmLayout">
+     <item>
+      <widget class="QGroupBox" name="n1Box">
+       <property name="title">
+        <string>Bandscope an N1MM+ weiterleiten</string>
+       </property>
+       <layout class="QGridLayout" name="n1Layout">
+        <item row="0" column="0" colspan="2">
+         <widget class="QCheckBox" name="n1_check">
+          <property name="text">
+           <string>Bandscope-Daten an N1MM+ senden</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="n1HostLabel">
+          <property name="text">
+           <string>N1MM+ Host:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLineEdit" name="n1_host">
+          <property name="text">
+           <string>127.0.0.1</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="n1TableLabel">
+          <property name="text">
+           <string>Span-Tabelle:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QComboBox" name="n1_table">
+          <item>
+           <property name="text">
+            <string>Span-Tabelle wie Original-Script (8 Stufen)</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Span-Tabelle laut Handbuch 2019 (7 Stufen)</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QLabel" name="n1OffsetLabel">
+          <property name="text">
+           <string>Frequenz-Offset:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QSpinBox" name="n1_offset">
+          <property name="suffix">
+           <string> Hz</string>
+          </property>
+          <property name="minimum">
+           <number>-1000000</number>
+          </property>
+          <property name="maximum">
+           <number>1000000</number>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="0" colspan="2">
+         <widget class="QLabel" name="n1_info">
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <spacer name="spacer_5">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>40</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockMenu">
+   <property name="windowTitle">
+    <string>Menü-Sicherung</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>2</number>
+   </attribute>
+   <widget class="QWidget" name="dockMenuContents">
+    <layout class="QVBoxLayout" name="menuLayout">
+     <item>
+      <widget class="QLabel" name="menuInfo">
+       <property name="text">
+        <string>Das komplette Menü (Menu + Advanced Menu) des TS-890S in eine editierbare Textdatei sichern und später wieder aufs Gerät laden.</string>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QCheckBox" name="menuEqCheck">
+       <property name="toolTip">
+        <string>Schaltet dazu kurz durch alle Betriebsarten und wieder zurück (nur im VFO-Simplex-Betrieb, nicht beim Senden).</string>
+       </property>
+       <property name="text">
+        <string>RX-/TX-Equalizer aller Betriebsarten mit sichern/laden</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="menuBackupBtn">
+       <property name="text">
+        <string>Menü vom Gerät sichern …</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="menuRestoreBtn">
+       <property name="text">
+        <string>Menü aus Datei aufs Gerät laden …</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QProgressBar" name="menuProgress">
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>100</number>
+       </property>
+       <property name="value">
+        <number>0</number>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="menuStatus">
+       <property name="text">
+        <string/>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="spacer_6">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>40</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockSMeter">
+   <property name="windowTitle">
+    <string>S-Meter (analog)</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>4</number>
+   </attribute>
+   <widget class="QWidget" name="dockSMeterContents">
+    <layout class="QVBoxLayout" name="smeterLayout">
+     <item>
+      <widget class="QWidget" name="smeterView" native="true">
+       <property name="minimumSize">
+        <size>
+         <width>260</width>
+         <height>160</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <layout class="QGridLayout" name="gridLayout">
+       <property name="sizeConstraint">
+        <enum>QLayout::SetNoConstraint</enum>
+       </property>
+       <item row="0" column="0">
+        <widget class="QPushButton" name="smBtnS">
+         <property name="toolTip">
+          <string>Welche Größe der Zeiger anzeigt. S = automatisch: S-Stufe beim Empfang, Leistung beim Senden.</string>
+         </property>
+         <property name="text">
+          <string>S</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QPushButton" name="smBtnPwr">
+         <property name="toolTip">
+          <string>Welche Größe der Zeiger anzeigt. S = automatisch: S-Stufe beim Empfang, Leistung beim Senden.</string>
+         </property>
+         <property name="text">
+          <string>PWR</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="4">
+        <widget class="QPushButton" name="smBtnIc">
+         <property name="toolTip">
+          <string>Welche Größe der Zeiger anzeigt. S = automatisch: S-Stufe beim Empfang, Leistung beim Senden.</string>
+         </property>
+         <property name="text">
+          <string>IC</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QPushButton" name="smBtnSwr">
+         <property name="toolTip">
+          <string>Welche Größe der Zeiger anzeigt. S = automatisch: S-Stufe beim Empfang, Leistung beim Senden.</string>
+         </property>
+         <property name="text">
+          <string>SWR</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QPushButton" name="smBtnAlc">
+         <property name="toolTip">
+          <string>Welche Größe der Zeiger anzeigt. S = automatisch: S-Stufe beim Empfang, Leistung beim Senden.</string>
+         </property>
+         <property name="text">
+          <string>ALC</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockCluster">
+   <property name="windowTitle">
+    <string>DX-Cluster</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>2</number>
+   </attribute>
+   <widget class="QWidget" name="dockClusterContents">
+    <layout class="QGridLayout" name="clusterLayout">
+     <item row="0" column="0" colspan="3">
+      <widget class="QComboBox" name="clSelect">
+       <property name="toolTip">
+        <string>Bis zu 5 gespeicherte Cluster. Host und Port unten ändern, beim Verbinden wird der Eintrag gespeichert.</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0" colspan="3">
+      <widget class="QLineEdit" name="clCall">
+       <property name="toolTip">
+        <string>Dieses Rufzeichen wird gesendet, sobald der Cluster nach Login/Call fragt. Leer lassen, um nichts automatisch zu senden.</string>
+       </property>
+       <property name="placeholderText">
+        <string>Eigenes Rufzeichen (wird beim Login automatisch gesendet)</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLineEdit" name="clHost">
+       <property name="placeholderText">
+        <string>Cluster-Host (Telnet)</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QSpinBox" name="clPort">
+       <property name="minimum">
+        <number>1</number>
+       </property>
+       <property name="maximum">
+        <number>65535</number>
+       </property>
+       <property name="value">
+        <number>7300</number>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="2">
+      <widget class="QPushButton" name="clConnectBtn">
+       <property name="text">
+        <string>Verbinden</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="0" colspan="3">
+      <layout class="QHBoxLayout" name="clOptions">
+       <item>
+        <widget class="QCheckBox" name="clSpotsCheck">
+         <property name="toolTip">
+          <string>Spots (Frequenz und DX-Rufzeichen) im Spektrum-Dock einblenden. Ein Klick auf einen Spot stellt dessen Frequenz ein.</string>
+         </property>
+         <property name="text">
+          <string>Spots im Spektrum anzeigen</string>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="clLifeLabel">
+         <property name="text">
+          <string>Lebensdauer:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSpinBox" name="clLifetime">
+         <property name="suffix">
+          <string> min</string>
+         </property>
+         <property name="minimum">
+          <number>1</number>
+         </property>
+         <property name="maximum">
+          <number>240</number>
+         </property>
+         <property name="value">
+          <number>30</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="clClearBtn">
+         <property name="text">
+          <string>Spots löschen</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item row="4" column="0" colspan="3">
+      <widget class="QPlainTextEdit" name="clLog">
+       <property name="readOnly">
+        <bool>true</bool>
+       </property>
+       <property name="maximumBlockCount">
+        <number>2000</number>
+       </property>
+      </widget>
+     </item>
+     <item row="5" column="0" colspan="2">
+      <widget class="QLineEdit" name="clInput">
+       <property name="toolTip">
+        <string>Alles wird unverändert an den Cluster gesendet: Benutzername/Rufzeichen beim Login, Befehle wie sh/dx 10 oder set/ve7cc</string>
+       </property>
+       <property name="placeholderText">
+        <string>Befehl oder Rufzeichen eingeben, Enter sendet</string>
+       </property>
+      </widget>
+     </item>
+     <item row="5" column="2">
+      <widget class="QPushButton" name="clSendBtn">
+       <property name="text">
+        <string>Senden</string>
+       </property>
+      </widget>
+     </item>
+     <item row="6" column="0" colspan="3">
+      <widget class="QLabel" name="clStatus">
+       <property name="text">
+        <string>Nicht verbunden</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockScope">
+   <property name="windowTitle">
+    <string>Spektrum</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>8</number>
+   </attribute>
+   <widget class="QWidget" name="dockScopeContents">
+    <layout class="QVBoxLayout" name="scopeLayout">
+     <item>
+      <layout class="QHBoxLayout" name="scopeBar">
+       <item>
+        <widget class="QPushButton" name="scopeStartBtn">
+         <property name="toolTip">
+          <string>Schaltet die Bandscope-Ausgabe des TS-890S ein/aus. Aus = keine Daten, keine Last.</string>
+         </property>
+         <property name="text">
+          <string>Spektrum starten</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="scopeRateLabel">
+         <property name="text">
+          <string>Rate:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="scopeRate">
+         <item>
+          <property name="text">
+           <string>Hoch</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Mittel</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Niedrig</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item>
+        <widget class="QCheckBox" name="scopeWaterfall">
+         <property name="text">
+          <string>Wasserfall</string>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QCheckBox" name="scopePeak">
+         <property name="text">
+          <string>Peak-Hold</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QCheckBox" name="scopeClickTune">
+         <property name="toolTip">
+          <string>Ein Klick ins Spektrum stellt den aktiven Empfangs-VFO auf diese Frequenz (10-Hz-Raster).</string>
+         </property>
+         <property name="text">
+          <string>Klick stimmt ab</string>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="spacer_7">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <widget class="QWidget" name="scopeView" native="true">
+       <property name="minimumSize">
+        <size>
+         <width>480</width>
+         <height>240</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="scopeInfo">
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockLog">
+   <property name="windowTitle">
+    <string>Log</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>2</number>
+   </attribute>
+   <widget class="QWidget" name="dockLogContents">
+    <layout class="QVBoxLayout" name="logLayout">
+     <item>
+      <widget class="QPlainTextEdit" name="log_view">
+       <property name="readOnly">
+        <bool>true</bool>
+       </property>
+       <property name="maximumBlockCount">
+        <number>500</number>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <action name="actionResetLayout">
+   <property name="text">
+    <string>Layout zurücksetzen</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
